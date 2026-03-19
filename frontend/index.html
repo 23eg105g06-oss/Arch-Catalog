@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASR - Home Design Catalogue</title>
+    <!-- Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link to your external CSS file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-gray-800">
+
+    <!-- USER INTERFACE -->
+    <div id="user-view">
+        <!-- Header -->
+        <header class="bg-white shadow-md sticky top-0 z-40">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-blue-700">ASR ModernArch</a>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#home" class="text-gray-600 hover:text-black-700">Home</a>
+                    <a href="#designs" class="text-gray-600 hover:text-black-700">Designs</a>
+                    <a href="#about" class="text-gray-600 hover:text-black-700">About Us</a>
+                    <a href="#contact" class="text-gray-600 hover:text-black-700">Contact</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button id="login-btn" class="text-sm px-4 py-2 rounded-md text-gray-700 hover:bg-gray-100">Log In</button>
+                    <button id="signup-btn" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">Sign Up</button>
+                    <div class="relative">
+                         <button id="cart-button" class="ml-2 p-2 rounded-full hover:bg-gray-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Section -->
+            <section id="home" class="relative h-[60vh] bg-cover bg-center" style="background-image:url('images\bgimage2.jpg')">
+                <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+                <div class="relative container mx-auto px-6 h-full flex flex-col justify-center items-start text-white">
+                    <h1 class="text-4xl md:text-6xl font-bold">Design Your Dream Home</h1>
+                    <p class="mt-4 text-lg md:text-xl max-w-2xl">Browse our curated catalogue of stunning home designs and find the inspiration you need.</p>
+                    <a href="#designs" class="mt-8 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Explore Designs</a>
+                </div>
+            </section>
+
+            <!-- Designs Section -->
+            <section id="designs" class="py-16 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-gray-800">Our Design Catalogue</h2>
+                        <p class="text-gray-600 mt-2">Filter by category to find the perfect design for your space.</p>
+                    </div>
+
+                    <!-- Filters -->
+                    <div id="filters" class="flex flex-wrap justify-center gap-2 md:gap-4 mb-10">
+                        <button class="filter-btn active-filter" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="Living Room">Living Room</button>
+                        <button class="filter-btn" data-filter="Bedroom">Bedroom</button>
+                        <button class="filter-btn" data-filter="Kitchen">Kitchen</button>
+                        <button class="filter-btn" data-filter="Washroom">Washroom</button>
+                        <button class="filter-btn" data-filter="Balcony">Balcony</button>
+                        <button class="filter-btn" data-filter="Garden">Garden</button>
+                        <button class="filter-btn" data-filter="Furniture">Furniture</button>
+                        <button class="filter-btn" data-filter="Building">Building Exterior</button>
+                    </div>
+                    
+                    <!-- Design Grid -->
+                    <div id="catalogue-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                        <!-- Design cards will be injected here by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+             <!-- About Us Section -->
+            <section id="about" class="py-16 bg-white">
+                <div class="container mx-auto px-6">
+                     <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-gray-800">About ASR ModernArch</h2>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center gap-12">
+                        <div class="md:w-1/2">
+                            <img src="https://dm0qx8t0i9gc9.cloudfront.net/thumbnails/video/V1xq1AADx/business-people-architecture-and-team-work-concept-close-up-of-architects-team-hands-pointing-finger-to-blueprint-at-office-table-4k_s092fatkx_thumbnail-1080_01.png" alt="About Us" class="rounded-lg shadow-lg">
+                        </div>
+                        <div class="md:w-1/2">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-4">Crafting Spaces, Creating Dreams</h3>
+                            <p class="text-gray-600 mb-4">At ASR ModernArch, we believe that a well-designed home is the foundation for a happy life. Our passion is to bring visionary designs to life, blending aesthetics with functionality. We curate a diverse collection of architectural and interior designs to inspire homeowners, architects, and designers alike.</p>
+                            <p class="text-gray-600">Our team is dedicated to sourcing the highest quality materials and the most innovative concepts to ensure every design in our catalogue meets a standard of excellence.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Contact Section -->
+            <section id="contact" class="py-16 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-gray-800">Get In Touch</h2>
+                        <p class="text-gray-600 mt-2">Have a question or a custom request? Send us a message!</p>
+                    </div>
+                    <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                        <form id="contact-form">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Name</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                             <div class="mb-6">
+                                <label for="message" class="block text-gray-700 font-medium mb-2">Your Query</label>
+                                <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white py-8">
+            <div class="container mx-auto px-6 text-center">
+                <p>&copy; 2025 ASR ModernArch. All Rights Reserved.</p>
+                 <a href="#" id="admin-login-link" class="text-sm text-gray-400 hover:text-white mt-2 inline-block">Admin Login</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ADMIN INTERFACE (Initially hidden) -->
+    <div id="admin-view" class="hidden min-h-screen bg-gray-100 p-8">
+        <div class="container mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Admin Dashboard</h1>
+                <button id="back-to-site-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">Back to Site</button>
+            </div>
+
+            <!-- User Carts Section -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                <h2 class="text-2xl font-semibold mb-4">User Selections (Carts)</h2>
+                <div id="admin-carts-container" class="space-y-4">
+                    <!-- Admin cart data will be injected here -->
+                     <p class="text-gray-500">No users have added items to their cart yet.</p>
+                </div>
+            </div>
+
+            <!-- User Queries Section -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-2xl font-semibold mb-4">User Queries</h2>
+                <div id="admin-queries-container" class="space-y-4">
+                     <!-- Admin query data will be injected here -->
+                    <p class="text-gray-500">No queries submitted yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="text-2xl font-bold mb-4">Log In</h3>
+            <form>
+                <input type="email" placeholder="Email" class="w-full mb-4 p-2 border rounded">
+                <input type="password" placeholder="Password" class="w-full mb-4 p-2 border rounded">
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded">Log In</button>
+                <button type="button" class="close-modal-btn mt-2 w-full text-center text-gray-500">Cancel</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="modal-overlay">
+         <div class="modal-content">
+            <h3 class="text-2xl font-bold mb-4">Sign Up</h3>
+            <form>
+                <input type="text" placeholder="Full Name" class="w-full mb-4 p-2 border rounded">
+                <input type="email" placeholder="Email" class="w-full mb-4 p-2 border rounded">
+                <input type="password" placeholder="Password" class="w-full mb-4 p-2 border rounded">
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded">Create Account</button>
+                <button type="button" class="close-modal-btn mt-2 w-full text-center text-gray-500">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Design Details Modal -->
+    <div id="details-modal" class="modal-overlay">
+        <div id="details-modal-content" class="modal-content max-w-3xl">
+             <!-- Details will be injected here -->
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="toast-notification"></div>
+
+    <!-- Link to your external JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+
